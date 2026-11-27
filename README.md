@@ -1,6 +1,6 @@
 # 📈 投資損益帳本 | Stock P&L Journal
 
-> V2.0 · Progressive Web App (PWA) · 繁體中文 · TWD
+> V2.1 · Progressive Web App (PWA) · 繁體中文 · TWD
 
 手機優先的股票投資損益記錄工具，透過實際交割收付金額計算已實現損益，並整合每月券商手續費折讓。無須登入，支援安裝至手機主畫面及離線使用。
 
@@ -13,6 +13,13 @@
 - **損益總覽**：股票已實現損益、券商折讓及整體總損益。
 - **資料管理**：本機自動儲存、JSON 備份與還原、CSV 匯出。
 - **PWA**：手機主畫面安裝、離線快取及新版更新提示（支援的瀏覽器）。
+
+## 股票搜尋 | Symbol Search
+
+- 可輸入 `6202` 或 `盛群`，選取後統一顯示 `6202 盛群`。舊帳本僅在代號或名稱完全且唯一匹配時統一名稱，保留交易 ID、金額及結算關係。
+- 連網時優先取得 [TWSE OpenAPI](https://openapi.twse.com.tw/) 與 [TPEx OpenAPI](https://www.tpex.org.tw/openapi/) 公開行情名單；失敗時嘗試 twstock 專案公開 CSV 快照（[來源](https://github.com/mlouielu/twstock/tree/dev/twstock/codes)）。名單可能延遲或缺少停牌／新上市商品，並非即時股價。
+- 名單成功載入後保存在本機；初次離線或 API 受限時使用內建常用清單，仍可手動輸入。搜尋字串與投資紀錄不會傳到名單 API。
+- 點選「看盤」可開啟 TradingView 外部網站；僅傳遞股票代號，不傳送帳本資料。
 
 ## 損益計算 | Calculation
 
@@ -63,6 +70,7 @@ stock-pnl-app/
 
 | Version | Description |
 |---|---|
+| V2.1 | 修正 iPhone 日期欄位、動態島與鍵盤版面；新增股票代號／名稱搜尋、名單快取、TradingView 連結、舊紀錄同股名稱統一。 |
 | V2.0 | 新增版本識別、GitHub README、改善線上頁面更新與離線快取管理、新版提示；保留 V1.0 帳本資料格式。 |
 | V1.0 | 初版：交易紀錄、勾選結算、損益統計、券商折讓、備份及 PWA。 |
 
@@ -74,7 +82,7 @@ stock-pnl-app/
 4. 確認 Actions 部署成功，再連網開啟 App；若仍為舊版，重新載入或關閉後再次開啟。
 5. 確認畫面版本與原有資料皆正確。不要為更新而清除網站資料。
 
-V2.0 沿用 V1.0 的 `stock-pnl-journal-v1` 儲存鍵與 `version: 1` 資料格式。程式版本與帳本格式版本分開管理；相同網站來源與儲存環境下可保留原帳本。
+V2.1 沿用 V1.0 的 `stock-pnl-journal-v1` 儲存鍵與 `version: 1` 資料格式。程式版本與帳本格式版本分開管理；相同網站來源與儲存環境下可保留原帳本。
 
 ## 技術架構 | Technology
 
